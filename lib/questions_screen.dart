@@ -4,7 +4,9 @@ import 'package:basic_quiz_app/Data/questions.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class QuestionsScreen extends StatefulWidget {
-  const QuestionsScreen({super.key});
+  QuestionsScreen(this.onQuestionAnsweredCb, {super.key});
+
+  void Function(String answer) onQuestionAnsweredCb;
 
   @override
   State<QuestionsScreen> createState() {
@@ -15,7 +17,9 @@ class QuestionsScreen extends StatefulWidget {
 class _QuestionsScreenState extends State<QuestionsScreen> {
   int currentQuestionIndex = 0;
 
-  void _onQuestionAnswered() {
+  void _onQuestionAnswered(String answer) {
+    widget.onQuestionAnsweredCb(answer);
+
     if (currentQuestionIndex < questions.length - 1) {
       setState(() {
         currentQuestionIndex++;
@@ -48,7 +52,7 @@ class _QuestionsScreenState extends State<QuestionsScreen> {
             ...currentQuestion.getShuffledAnswers().map((answer) {
               return AnswerButton(
                 answerText: answer,
-                onAnswerCb: () => {_onQuestionAnswered()},
+                onAnswerCb: () => {_onQuestionAnswered(answer)},
               );
             }),
           ],

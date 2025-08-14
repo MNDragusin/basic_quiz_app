@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 class StartScreen extends StatelessWidget {
 
   const StartScreen(this.startQuizCb, {super.key});
-  final void Function() startQuizCb;
+
+  final void Function(String screenId) startQuizCb;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +25,7 @@ class StartScreen extends StatelessWidget {
             style: TextStyle(fontSize: 24, color: Colors.white),
           ),
           OutlinedButton.icon(onPressed: () => {
-            startQuizCb()
+            startQuizCb('questions')
           },
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,

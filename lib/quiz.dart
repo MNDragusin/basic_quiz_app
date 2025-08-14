@@ -1,4 +1,6 @@
+import 'package:basic_quiz_app/Data/questions.dart';
 import 'package:basic_quiz_app/questions_screen.dart';
+import 'package:basic_quiz_app/results_screen.dart';
 import 'package:basic_quiz_app/start_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -14,16 +16,39 @@ class Quiz extends StatefulWidget {
 class _QuizState extends State<Quiz> {
 
   Widget? activeScreen;
+  List<String> answers = [];
+
   @override
   void initState() {
     activeScreen = StartScreen(_switchScreen);
     super.initState();
   }
 
-  void _switchScreen() {
+  void _switchScreen(String screenId) {
+
     setState(() {
-      activeScreen = const QuestionsScreen();
+      switch (screenId) {
+        case 'start':
+          answers.clear();
+          activeScreen = StartScreen(_switchScreen);
+          break;
+        case 'questions':
+          activeScreen = QuestionsScreen(_onQuestionAnswered);
+          break;
+        case 'results':
+          activeScreen = ResultScreen(_switchScreen, answers);
+          break;
+      }
     });
+  }
+
+  void _onQuestionAnswered(String answer) {
+    answers.add(answer);
+    if(answers.length == questions.length){
+      setState(() {
+        _switchScreen('results');
+      });
+    }
   }
 
   @override
